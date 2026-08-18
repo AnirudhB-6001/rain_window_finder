@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rain_window_finder"
+version = "0.1.0"
+description = "Find the longest low-rain-probability window in an hourly forecast."
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.32,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+]
+
+[project.scripts]
+rain_window_finder = "rain_window_finder.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
