@@ -8,6 +8,7 @@ from rain_window_finder.weatherapi import (
 
 from rain_window_finder.window import find_best_window
 
+
 def format_window(window):
     start, end = window
     return f"{start:02d}:00-{end:02d}:00"
