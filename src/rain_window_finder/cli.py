@@ -8,6 +8,10 @@ from rain_window_finder.weatherapi import (
 
 from rain_window_finder.window import find_best_window
 
+def format_window(window):
+    start, end = window
+    return f"{start:02d}:00-{end:02d}:00"
+
 
 def main():
     parser = argparse.ArgumentParser(
@@ -63,7 +67,7 @@ def main():
     if window is None:
         print("No rain window found")
     else:
-        print(window)
+        print(format_window(window))
 
 
 if __name__ == "__main__":
