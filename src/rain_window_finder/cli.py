@@ -1,5 +1,6 @@
 import argparse
 import os
+from dotenv import load_dotenv
 
 from rain_window_finder.weatherapi import (
     WeatherAPIError,
@@ -44,6 +45,8 @@ def main():
     )
 
     args = parser.parse_args()
+
+    load_dotenv()
 
     api_key = os.environ.get("WEATHERAPI_API_KEY")
 

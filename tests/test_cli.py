@@ -9,6 +9,11 @@ def test_missing_api_key(monkeypatch):
     monkeypatch.delenv("WEATHERAPI_API_KEY", raising=False)
 
     monkeypatch.setattr(
+        "rain_window_finder.cli.load_dotenv",
+        lambda: None,
+    )
+
+    monkeypatch.setattr(
         sys,
         "argv",
         [
@@ -31,8 +36,6 @@ def test_missing_api_key(monkeypatch):
 
 
 def test_prints_rain_window(monkeypatch, capsys):
-    import sys
-
     monkeypatch.setenv("WEATHERAPI_API_KEY", "fake-key")
 
     monkeypatch.setattr(
@@ -64,8 +67,6 @@ def test_prints_rain_window(monkeypatch, capsys):
 
 
 def test_prints_no_window(monkeypatch, capsys):
-    import sys
-
     monkeypatch.setenv("WEATHERAPI_API_KEY", "fake-key")
 
     monkeypatch.setattr(
